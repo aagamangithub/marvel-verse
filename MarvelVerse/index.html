@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <title>MarvelVerse — Explore the Multiverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="#home" aria-label="MarvelVerse home"><span class="logo-marvel">MARVEL</span><span class="logo-verse">VERSE</span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="main-nav">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#avengers" class="nav-link" data-section="avengers">MCU</a>
+      <a href="#xmen" class="nav-link" data-section="xmen">X-Men</a>
+      <a href="#fantastic-four" class="nav-link" data-section="fantastic-four">Fantastic Four</a>
+      <a href="#spider-verse" class="nav-link" data-section="spider-verse">Spider-Verse</a>
+      <a href="#series" class="nav-link" data-section="series">Series</a>
+      <a href="#watchlist" class="nav-link" data-section="watchlist">My List <span id="watch-count" class="nav-count">0</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-art"></div>
+      <div class="hero-content">
+        <p class="eyebrow">WELCOME TO THE MULTIVERSE</p>
+        <h1>ONE MULTIVERSE.<br><span>INFINITE STORIES.</span></h1>
+        <p class="hero-copy">Your ultimate guide to Marvel movies, heroes, timelines and series. Explore the universes, track what you've watched, and build your own watchlist.</p>
+        <div class="hero-actions">
+          <a href="#avengers" class="primary-btn">EXPLORE THE MCU <span>↗</span></a>
+          <a href="#watchlist" class="secondary-btn">MY WATCHLIST</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="total-count">—</strong><span>TITLES TO EXPLORE</span></div>
+          <div><strong id="watched-count">0</strong><span>YOU'VE WATCHED</span></div>
+          <div><strong id="saved-count">0</strong><span>ON YOUR LIST</span></div>
+        </div>
+      </div>
+      <div class="hero-stamp">THE<br>MARVEL<br><b>MULTIVERSE</b></div>
+    </section>
+
+    <section class="welcome-strip">
+      <div><span class="red-dot"></span> YOUR MARVEL COLLECTION</div>
+      <p>Movies • Series • Alternate realities • Your watch journey</p>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="section-kicker">MARVEL STUDIOS & BEYOND</p><h2 id="section-title">EXPLORE THE <span>MULTIVERSE</span></h2></div>
+        <p class="section-subtitle" id="section-description">Choose a universe from the navigation to begin your journey.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search titles, characters, directors..." autocomplete="off"></label>
+        <div class="toolbar-right">
+          <select id="status-filter" aria-label="Filter by watch status">
+            <option value="all">All titles</option>
+            <option value="unwatched">Not watched</option>
+            <option value="watched">Watched</option>
+            <option value="watchlist">On my watchlist</option>
+          </select>
+          <select id="sort-filter" aria-label="Sort titles">
+            <option value="release">Release order</option>
+            <option value="newest">Newest first</option>
+            <option value="title">A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="phase-filters" id="phase-filters" aria-label="MCU phase filters">
+        <button class="chip active" data-phase="all">ALL PHASES</button>
+        <button class="chip" data-phase="1">PHASE 1</button>
+        <button class="chip" data-phase="2">PHASE 2</button>
+        <button class="chip" data-phase="3">PHASE 3</button>
+        <button class="chip" data-phase="4">PHASE 4</button>
+        <button class="chip" data-phase="5">PHASE 5</button>
+        <button class="chip" data-phase="6">PHASE 6</button>
+      </div>
+
+      <div class="result-line"><span id="result-count">Loading titles…</span><span>POSTERS POWERED BY AUTOMATIC LOOKUP</span></div>
+      <div id="movie-container" class="movie-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="about-band">
+      <p class="eyebrow">YOUR JOURNEY, YOUR ORDER</p>
+      <h2>THE MULTIVERSE IS <span>YOURS.</span></h2>
+      <p>Mark titles as watched, save the ones you want to see next, and keep your Marvel marathon organised.</p>
+    </section>
+  </main>
+
+  <footer><a class="logo footer-logo" href="#home"><span class="logo-marvel">MARVEL</span><span class="logo-verse">VERSE</span></a><p>A fan-made project. Not affiliated with Marvel, Disney or Sony.</p><p class="tmdb-note">Poster artwork is loaded automatically from publicly available image sources.</p><p>© 2026 MarvelVerse</p></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
