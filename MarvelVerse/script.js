@@ -1,8 +1,4 @@
-// =========================================================
-// MARVELVERSE POSTERS — AUTOMATIC, NO API KEY REQUIRED
-// Uses the keyless StreamX search service to find IMDb IDs,
-// then loads poster artwork. No TMDB account or API key needed.
-// =========================================================
+
 const POSTER_API = "https://api.streamx.qzz.io";
 
 const detailStyle = document.createElement("style");
@@ -127,7 +123,7 @@ const titles = [
 
 
 
-// Season guide for every series in the catalogue. Years are original release years.
+//series
 const seriesSeasons = {
   "WandaVision": [2021],
   "The Falcon and the Winter Soldier": [2021],
@@ -168,7 +164,7 @@ seasonStyle.textContent = `
 `;
 document.head.appendChild(seasonStyle);
 
-// Main cast reference: principal credited performers, not a complete cast list.
+
 const castByTitle = {
   "Iron Man": "Robert Downey Jr. (Tony Stark), Gwyneth Paltrow (Pepper Potts), Terrence Howard (James Rhodes), Jeff Bridges (Obadiah Stane), Shaun Toub (Yinsen)",
   "The Incredible Hulk": "Edward Norton (Bruce Banner), Liv Tyler (Betty Ross), Tim Roth (Emil Blonsky), William Hurt (General Ross), Tim Blake Nelson (Samuel Sterns)",
@@ -309,7 +305,7 @@ function collectResults(value, output=[]){
   return output;
 }
 async function getPoster(movie){
-  // Official VisionQuest poster from Disney's press kit (direct image URL).
+  
   if(movie.title === "VisionQuest") return "https://lumiere-a.akamaihd.net/v1/images/vq_poster_7dd3795f.jpeg?region=0%2C0%2C560%2C800";
   try{
     const url=`${POSTER_API}/imdb/search?q=${encodeURIComponent(movie.title)}`;
@@ -328,7 +324,7 @@ async function getPoster(movie){
     }).filter(x=>x.score>=3).sort((a,b)=>b.score-a.score);
     const match=ranked[0]?.item;
     if(!match) return null;
-    // Prefer a poster URL returned by the search result; otherwise use its IMDb ID.
+   
     const image=match.poster||match.image||match.imageUrl||match.i?.imageUrl||match.l;
     if(typeof image==="string" && /^https?:\/\//i.test(image)) return image;
     return `${POSTER_API}/img/poster/medium/${match.id}/img`;
@@ -337,8 +333,7 @@ async function getPoster(movie){
     return null;
   }
 }
-// Cache the in-flight request as well as the final URL. This prevents a
-// quick re-render (search/filter/watchlist) from losing a poster request.
+
 const posterCache = new Map();
 
 function loadPoster(card,movie){
@@ -361,8 +356,7 @@ function setPoster(card,url){
   const img=card.querySelector(".poster img");
   if(!img || !url) return;
 
-  // Attach handlers before assigning src, and show the poster only after
-  // the browser confirms that the image has actually loaded.
+ 
   img.onload=()=>{
     img.hidden=false;
     const fallback=card.querySelector(".poster-fallback");
@@ -377,7 +371,7 @@ function setPoster(card,url){
   img.decoding="async";
   if(img.src!==url) img.src=url;
 
-  // Handle cached images that complete before the onload handler runs.
+  
   if(img.complete && img.naturalWidth>0) img.onload();
 }
 
@@ -461,7 +455,7 @@ document.getElementById("menu-toggle").addEventListener("click",()=>{
   const nav=document.getElementById("main-nav");nav.classList.toggle("open");
   document.getElementById("menu-toggle").setAttribute("aria-expanded",nav.classList.contains("open")?"true":"false");
 });
-// MARVELVERSE LIVE CLOCK + DOOMSDAY COUNTDOWN
+// 
 (function addMarvelTimePanel(){
   const heroContent=document.querySelector(".hero-content");
   if(!heroContent || document.getElementById("marvel-time-panel")) return;
@@ -490,7 +484,7 @@ document.getElementById("menu-toggle").addEventListener("click",()=>{
   heroContent.appendChild(panel);
 
   const pad=n=>String(n).padStart(2,"0");
-  const release=new Date(2026,11,18,0,0,0,0); // Local-device midnight on release day.
+  const release=new Date(2026,11,18,0,0,0,0); 
   function tick(){
     const now=new Date();
     const time=document.getElementById("mv-live-time");
@@ -511,7 +505,7 @@ document.getElementById("menu-toggle").addEventListener("click",()=>{
   }
   tick();window.setInterval(tick,1000);
 
-  // Add a self-contained Marvel-inspired treatment; no external CSS file edits needed.
+  
   const style=document.createElement("style");
   style.textContent=`
   .marvel-time-panel{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(280px,1.2fr);gap:12px;margin-top:25px;max-width:760px}
@@ -534,8 +528,7 @@ document.getElementById("menu-toggle").addEventListener("click",()=>{
   document.head.appendChild(style);
 })();
 
-// The hero CTA originally pointed to #avengers, which is not an element ID.
-// Route it through the same navigation function as the MCU navigation item.
+
 const exploreMcuButton=document.querySelector('.hero-actions a[href="#avengers"]');
 if(exploreMcuButton){
   exploreMcuButton.addEventListener("click",event=>{
